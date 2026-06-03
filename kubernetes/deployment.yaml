@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
       - name: demo-app
-        image: demo-app:3
+        image: demo-app:k8s
         imagePullPolicy: Never
 
         ports:
