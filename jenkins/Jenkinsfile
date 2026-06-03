@@ -1,0 +1,39 @@
+pipeline {
+
+    agent any
+
+    stages {
+
+        stage('Build') {
+
+            steps {
+                sh './jenkins/scripts/build.sh'
+            }
+        }
+
+        stage('Test') {
+
+            steps {
+                sh './jenkins/scripts/test.sh'
+            }
+        }
+
+        stage('Docker Build') {
+
+            steps {
+                sh './jenkins/scripts/docker-build.sh'
+            }
+        }
+    }
+
+    post {
+
+        success {
+            echo 'Pipeline completed successfully'
+        }
+
+        failure {
+            echo 'Pipeline failed'
+        }
+    }
+}
