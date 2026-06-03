@@ -1,0 +1,27 @@
+pipeline {
+
+    agent any
+
+    stages {
+
+        stage('Bootstrap Kubernetes') {
+
+            steps {
+
+                sh './jenkins/k8s-bootstrap/scripts/bootstrap.sh'
+
+            }
+        }
+    }
+
+    post {
+
+        success {
+            echo 'Application deployed successfully'
+        }
+
+        failure {
+            echo 'Deployment failed'
+        }
+    }
+}
