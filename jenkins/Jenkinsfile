@@ -5,23 +5,26 @@ pipeline {
     stages {
 
         stage('Build') {
-
             steps {
                 sh './jenkins/scripts/build.sh'
             }
         }
 
         stage('Test') {
-
             steps {
                 sh './jenkins/scripts/test.sh'
             }
         }
 
         stage('Docker Build') {
-
             steps {
                 sh './jenkins/scripts/docker-build.sh'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                sh './jenkins/scripts/deploy.sh'
             }
         }
     }
@@ -29,11 +32,11 @@ pipeline {
     post {
 
         success {
-            echo 'Pipeline completed successfully'
+            echo 'Application deployed successfully'
         }
 
         failure {
-            echo 'Pipeline failed'
+            echo 'Deployment failed'
         }
     }
 }
