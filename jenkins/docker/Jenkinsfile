@@ -6,25 +6,25 @@ pipeline {
 
         stage('Build') {
             steps {
-                sh './jenkins/scripts/build.sh'
+                sh './jenkins/docker/scripts/build.sh'
             }
         }
 
         stage('Test') {
             steps {
-                sh './jenkins/scripts/test.sh'
+                sh './jenkins/docker/scripts/test.sh'
             }
         }
 
         stage('Docker Build') {
             steps {
-                sh './jenkins/scripts/docker-build.sh'
+                sh './jenkins/docker/scripts/docker-build.sh'
             }
         }
 
         stage('Deploy') {
             steps {
-                sh './jenkins/scripts/deploy.sh'
+                sh './jenkins/docker/scripts/deploy.sh'
             }
         }
     }

@@ -1,0 +1,42 @@
+pipeline {
+
+    agent any
+
+    stages {
+
+        stage('Build') {
+            steps {
+                sh './jenkins/kubernetes/scripts/build.sh'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                sh './jenkins/kubernetes/scripts/test.sh'
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                sh './jenkins/kubernetes/scripts/docker-build.sh'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                sh './jenkins/kubernetes/scripts/deploy.sh'
+            }
+        }
+    }
+
+    post {
+
+        success {
+            echo 'Application deployed successfully'
+        }
+
+        failure {
+            echo 'Deployment failed'
+        }
+    }
+}
